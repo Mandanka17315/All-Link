@@ -326,6 +326,53 @@ body{
 @media(max-width:340px){
     .links-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ================= PAGE TABS ================= */
+.page-tabs{
+    max-width:1300px;
+    margin:0 auto 20px;
+    display:flex;
+    gap:10px;
+}
+.page-tab{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:13px 16px;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+    color:#334155;
+    background:rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:14px;
+    box-shadow:0 8px 20px rgba(15,23,42,.06);
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.page-tab:hover{transform:translateY(-2px);color:var(--brand)}
+.page-tab.active{
+    color:#fff;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    border-color:transparent;
+    box-shadow:0 10px 24px rgba(37,99,235,.30);
+}
+.page-tab .count{
+    font-size:11px;
+    font-weight:700;
+    padding:1px 8px;
+    border-radius:999px;
+    background:rgba(15,23,42,.08);
+}
+.page-tab.active .count{background:rgba(255,255,255,.25)}
+.work-box{margin-top:0}
+@media(max-width:600px){
+    .page-tabs{gap:8px;margin-bottom:12px}
+    .page-tab{padding:10px 8px;font-size:13px;border-radius:12px;gap:6px}
+    .work-box{margin-top:0}
+}
+.view[hidden]{display:none}
 </style>
 </head>
 
@@ -342,12 +389,15 @@ body{
     </div>
 </div>
 
+<!-- PAGE TABS -->
+<nav class="page-tabs">
+    <a href="#quick-links" data-view="quick-links" class="page-tab active"><i class="fas fa-external-link-alt"></i> Quick Links</a>
+    <a href="#my-creation" data-view="my-creation" class="page-tab"><i class="fas fa-laptop-code"></i> My Creation</a>
+</nav>
+
+<section class="view" id="quick-links">
 <!-- QUICK LINKS -->
 <div class="quick-links-box">
-<div class="quick-links-title">
-    <i class="fas fa-external-link-alt"></i> Quick Links
-</div>
-
 <div class="links-grid">
 
 <a href="http://otpauthmg.guvnl.in:8240/register/login.php" class="link-card">
@@ -450,14 +500,11 @@ body{
 
 </div>
 </div>
+</section>
 
-<!-- ASHOK MANDANKA'S WORK -->
+<section class="view" id="my-creation" hidden>
+<!-- MY CREATION -->
 <div class="quick-links-box work-box">
-<div class="quick-links-title">
-    <i class="fas fa-laptop-code"></i> Ashok Mandanka's Work
-    <span class="tag">Tools by AHM</span>
-</div>
-
 <div class="links-grid">
 
 <a href="https://mandanka17315.github.io/BOM-Smart-Meter-Report/" target="_blank" class="link-card">
@@ -504,6 +551,20 @@ body{
 
 </div>
 </div>
+</section>
+
+<script>
+(function(){
+    var tabs = document.querySelectorAll('.page-tab');
+    function show(id){
+        if(id !== 'my-creation') id = 'quick-links';
+        document.querySelectorAll('.view').forEach(function(v){ v.hidden = (v.id !== id); });
+        tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.view === id); });
+    }
+    window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+})();
+</script>
 
 </body>
 </html>
